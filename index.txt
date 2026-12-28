@@ -1,0 +1,75 @@
+CREATE TABLE students (
+  Roll_No INT PRIMARY KEY,
+  Name VARCHAR(30) NOT NULL,
+  Phone_Number VARCHAR(15),
+  City VARCHAR(20),
+  Marks INT
+);
+
+INSERT INTO students
+VALUES
+(6,'Manas','9862351247','Nashik',90),
+(8,'Aashish','8632541259','Nashik',88),
+(17,'Hitesh','7236489563','Nashik',95);
+
+SELECT * FROM students;
+
+SELECT AVG(Marks) AS Average_Marks FROM students;
+
+CREATE TABLE department(
+  dept_id INT PRIMARY KEY,
+  dept_name VARCHAR(30)
+);
+
+CREATE TABLE employee(
+  emp_id INT PRIMARY KEY,
+  emp_name VARCHAR(30),
+  dept_id INT
+);
+
+INSERT INTO department
+VALUES
+(10,'AI'),
+(20,'Web Development'),
+(30,'IT'),
+(40,'Marketing');
+
+INSERT INTO employee
+VALUES
+( 1,'Hitesh',20),
+( 2,'Aashish',40),
+( 3,'Manas',30),
+( 4,'Jash',10),
+( 5,'Aaditya',30);
+
+SELECT employee.emp_id, employee.emp_name, department.dept_name
+FROM employee
+INNER JOIN department
+ON employee.dept_id = department.dept_id;
+
+-- LEFT JOIN: Keeps all rows from employee (left table)
+SELECT employee.emp_id, employee.emp_name, department.dept_name
+FROM employee
+LEFT JOIN department
+ON employee.dept_id = department.dept_id;
+
+-- RIGHT JOIN: Keeps all rows from department (right table)
+SELECT employee.emp_id, employee.emp_name, department.dept_name
+FROM employee
+RIGHT JOIN department
+ON employee.dept_id = department.dept_id;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
